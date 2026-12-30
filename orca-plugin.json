@@ -1,0 +1,24 @@
+{
+  "$schema": "https://raw.githubusercontent.com/stablyai/orca/main/docs/schemas/plugins/orca-plugin.v2.schema.json",
+  "manifestVersion": 2,
+  "id": "openrig-needs-you",
+  "name": "OpenRig Needs you",
+  "version": "0.1.2",
+  "description": "Questions and approvals your OpenRig agents are waiting on, answered in place.",
+  "engines": { "orca": ">=1.4.248" },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "src/worker.ts",
+  "contributes": {
+    "panels": [
+      { "id": "needs-you", "title": "OpenRig Needs you", "icon": "bell", "entry": "src/panel.tsx", "ui": "components" }
+    ],
+    "statusBarItems": [
+      { "id": "count", "text": "OpenRig", "icon": "bell", "tooltip": "OpenRig: nothing needs you" }
+    ]
+  },
+  "capabilities": [
+    { "kind": "storage:own" },
+    { "kind": "notifications:show" }
+  ]
+}
